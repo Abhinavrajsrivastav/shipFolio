@@ -1,103 +1,74 @@
-![image](https://github.com/user-attachments/assets/a2312105-a03a-4e84-b138-cf515e78bb34)
+# Shipfolio
 
+**Stop watching tutorials. Ship proof.**
 
-# Educome
+Shipfolio turns students into hireable builders. Pick the job you want, and an AI mentor designs one real project for it, splits it into 6 weekly missions, tracks your progress against your GitHub, and hands you a Proof Card recruiters can check for themselves.
 
-**Educome** is a developer-centric platform designed to assist developers in their journey by offering tailored project suggestions, book recommendations, and custom cover letter generation. It also connects developers with peers from the same institution to foster collaboration and learning.
+> Shipfolio was originally built as **Educome**, a college project for the Google Gemini API Developer Competition 2024.
 
-# 🏆 Achievements
-Participated in Google Gemini API Developer Competition Hackathon 2024.
-Built and deployed a platform that assists developers in multiple aspects of their journey.
+🔗 **Live:** [abhinavrajsrivastav.github.io/pacifics-path](https://abhinavrajsrivastav.github.io/pacifics-path)
 
-# 📹 Demo Video
-Watch the explanation and walkthrough video here:
-🎥 [Vide Link](https://youtu.be/kfpB88EakSo?si=XV6xZ9pfsBWwjPwG)
+## ✨ Features
 
-## 🚀 Features
+| | Feature | What it does |
+|---|---|---|
+| 🚀 | **Launchpad** | Pick a dream role, get an original project designed for it (Gemini), and work through 6 weekly missions with XP, levels and streaks. |
+| ✅ | **Proof of work** | Public GitHub activity verifies progress. Finish with a Proof Card, a resume bullet and a ready-to-post launch update. |
+| 🧠 | **Project-aware mentor** | A chat mentor that knows your project, stack and current task. Ask about any mission with one click. |
+| 👥 | **Campus Squads** | Teams of 2–4 students from the same college. Live progress, cheers, nudges and a shared feed. |
+| 🏆 | **Leaderboard** | Opt-in rankings per college and across all colleges, based on tasks shipped, commits and streaks. |
+| ✉️ | **Cover letters** | Written around your real project, with a check of which job requirements you can already prove. |
+| 📚 | **Learn & explore** | AI answers with web and video sources, book search for your stack, GitHub profile search and comparison. |
 
-1. **Custom Project Suggestions**  
-   - Provides intelligent project recommendations with links to GitHub repositories, project websites, and YouTube explanations.
+## 🔧 Tech stack
 
-2. **Book Recommendations**  
-   - Fetches highly-rated books using the Google Books API and provides view links for easy access.
+- **Frontend:** React 18 (Create React App), React Router
+- **Auth & data:** Firebase Authentication and Cloud Firestore
+- **AI:** Google Gemini API
+- **APIs:** GitHub REST API, Google Books, Google Custom Search, YouTube Data API
+- **Hosting:** GitHub Pages
 
-3. **ChatBot**  
-   - Powered by the Google Gemini API, it enhances user queries with text, multimedia content, and credible sources.
+## 📂 Run it locally
 
-4. **Cover Letter Generator**  
-   - Creates personalized cover letters based on the job description, skills, and positions applied for.
+1. Clone and install:
+   ```bash
+   git clone https://github.com/Abhinavrajsrivastav/pacifics-path.git
+   cd pacifics-path
+   npm install
+   ```
+2. Copy `.env.example` to `.env` and fill in your keys. At minimum, `REACT_APP_Gemini_Key` enables the AI features; without it the app falls back to demo content.
+3. In the Firebase console, paste the rules from [`firestore.rules.example`](firestore.rules.example) into **Firestore → Rules** (they cover sprints, the leaderboard and squads).
+4. Start the dev server:
+   ```bash
+   npm start
+   ```
 
-5. **Developer Networking**  
-   - Connects developers from the same institution to collaborate on projects and ideas.
+To deploy to GitHub Pages: `npm run deploy`.
 
-## 🔧 Tech Stack
+## 📹 Demo
 
-- **Frontend:** React.js  
-- **Backend:** Spring Boot  
-- **Database:** MySQL  
-- **APIs Used:**
-  - Google Gemini API
-  - Google Books API
-  - Google Search Engine API
-  - Google YouTube API
-- **Authentication:** Firebase  
-- **Deployment:** Netlify (Frontend), Render/Heroku (Backend)
+The original Educome walkthrough: [watch on YouTube](https://youtu.be/kfpB88EakSo?si=XV6xZ9pfsBWwjPwG)
 
-## 📷 Screenshots
-> Glimpse of Educome
+## 🏆 History
+
+- **2024:** Built as Educome and entered in the Google Gemini API Developer Competition 2024. Featured on [Product Hunt](https://www.producthunt.com/posts/educome).
+- **2026:** Relaunched as Shipfolio, rebuilt around Build Sprints, Campus Squads and verified proof of work.
+
+<details>
+<summary>Screenshots of the original Educome (2024)</summary>
+
+![Educome banner](https://github.com/user-attachments/assets/a2312105-a03a-4e84-b138-cf515e78bb34)
 ![image](https://github.com/user-attachments/assets/6f6ae949-ee06-4a1e-a6a9-1d2a9841e0b3)
 ![image](https://github.com/user-attachments/assets/b3aa3882-b10f-40d0-909d-f4cabbda4e6e)
 ![image](https://github.com/user-attachments/assets/1abadd77-14fa-4bbf-9689-ce946dc42214)
 ![image](https://github.com/user-attachments/assets/eb9f2822-ccf9-4e3d-82ca-c0d8f12187ba)
 ![image](https://github.com/user-attachments/assets/3af1f8a9-0396-4c6d-8b7e-3c890e55d057)
 
-## 📜 Live Demo
+</details>
 
-Check out the live version of Educome here:  
-🔗 [Educome Live](https://abhinavrajsrivastav.github.io/pacifics-path)
+## 🧑‍💻 Author
 
-## 📂 Installation and Setup
+**Abhinav Raj Srivastava**
+[LinkedIn](https://www.linkedin.com/in/abhinav-raj-srivastava-599aaa1b2/) · [GitHub](https://github.com/Abhinavrajsrivastav) · [Portfolio](https://abhinav-raj.onrender.com/)
 
-Follow these steps to set up the project locally:
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/Abhinavrajsrivastav/pacifics-path.git
-   npm start
-
-# 🧑‍💻 Author
-Abhinav Raj Srivastava
-[LinkedIn](https://github.com/Abhinavrajsrivastav)
-
-## 🛠️ Issues Faced
-
-- **Git Lock File Issue**:  
-  Solved by deleting the `.git/index.lock` file or stopping the Git process.
-
-- **Folder Lock Issue**:  
-  Ensured all project folders were unlocked and accessible for smooth development.
-
-- **Git Credential Issue**:  
-  Resolved by reconfiguring global Git credentials to handle authentication errors.
-
----
-
-## 🌐 Services Involved
-
-- **Google Gemini**: Used for project suggestions and chatbot features.
-- **Chrome Search Engine**: Enhanced the chatbot’s search capabilities.
-- **Google Cloud Platform**: Enabled backend deployment and scalability.
-
----
-
-## 📚 Libraries Used
-
-- **GSAP**: For smooth and visually appealing animations.
-- **YouTube React**: Embedded YouTube videos seamlessly into the app.
-- **Tailwind CSS**: Simplified and styled components for responsive design.
-- **React Icons**: Integrated dynamic icons to enhance user experience.
-
-
-
-
-
+Feedback and ideas are welcome: [share feedback](https://forms.gle/JaN34JzzDWhtjAUv5) or [open an issue](https://github.com/Abhinavrajsrivastav/pacifics-path/issues).

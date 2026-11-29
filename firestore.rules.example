@@ -1,0 +1,93 @@
+// Firestore security rules for Launchpad (sprints), the Leaderboard and Campus Squads.
+//
+// How to use: Firebase console → Firestore Database → Rules.
+// Paste the three `match` blocks below (sprints, leaderboard, squads) INSIDE your existing
+//   match /databases/{database}/documents { ... }
+// and keep your current rules for users, Github-rank, etc.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Launchpad: each student's private sprint ----------
+    match /sprints/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // ---------- Leaderboard: opt-in public progress ----------
+    // Anyone can read (it's public by design); each student writes only their own entry.
+    match /leaderboard/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'photoURL', 'college', 'collegeKey', 'stats', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.college is string && request.resource.data.college.size() <= 80
+        && request.resource.data.stats is map
+        && request.resource.data.stats.xp is int && request.resource.data.stats.xp <= 2000
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // ---------- Campus Squads ----------
+    match /squads/{squadId} {
+      function signedIn() { return request.auth != null; }
+      function me() { return request.auth.uid; }
+      function isMember() { return me() in resource.data.memberIds; }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      function membersChanged() { return request.resource.data.members.diff(resource.data.members).affectedKeys(); }
+
+      // Any signed-in student can browse squads (needed for college search and invite links).
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.createdBy == me()
+        && request.resource.data.memberIds == [me()]
+        && request.resource.data.members.keys().hasOnly([me()])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.maxSize == 4
+        && request.resource.data.open is bool;
+
+      allow update: if signedIn() && (
+        // A member updates their own entry (name, stats…)
+        (isMember()
+          && changed().hasOnly(['members'])
+          && membersChanged().hasOnly([me()])
+          && me() in request.resource.data.members)
+        ||
+        // Joining an open squad with free spots
+        (!isMember()
+          && resource.data.open == true
+          && resource.data.memberIds.size() < resource.data.maxSize
+          && changed().hasOnly(['members', 'memberIds'])
+          && request.resource.data.memberIds == resource.data.memberIds.concat([me()])
+          && membersChanged().hasOnly([me()]))
+        ||
+        // Leaving
+        (isMember()
+          && changed().hasOnly(['members', 'memberIds'])
+          && request.resource.data.memberIds == resource.data.memberIds.removeAll([me()])
+          && membersChanged().hasOnly([me()])
+          && !(me() in request.resource.data.members))
+        ||
+        // The creator can list or unlist the squad
+        (resource.data.createdBy == me() && isMember() && changed().hasOnly(['open']))
+      );
+
+      // The last member leaving deletes the squad.
+      allow delete: if signedIn() && resource.data.memberIds == [me()];
+
+      match /feed/{eventId} {
+        function squad() { return get(/databases/$(database)/documents/squads/$(squadId)).data; }
+
+        allow read: if signedIn() && me() in squad().memberIds;
+        allow create: if signedIn()
+          && me() in squad().memberIds
+          && request.resource.data.uid == me()
+          && request.resource.data.type in ['join', 'leave', 'start', 'week', 'cheer', 'nudge', 'msg']
+          && request.resource.data.text is string && request.resource.data.text.size() <= 280
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

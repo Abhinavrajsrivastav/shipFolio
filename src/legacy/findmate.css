@@ -1,0 +1,48 @@
+/*
+ * Legacy shared styles
+ * --------------------
+ * Create React App bundles every stylesheet globally, so some older pages (Community,
+ * GitHub Search, Testimonials, the server-error page…) were silently styled by rules that
+ * lived in other pages' CSS. Those pages were removed or rebuilt in Shipfolio 2.0; the rules
+ * the remaining pages still rely on are kept here, unchanged. Each file is imported in App.js
+ * exactly where its original stylesheet used to load, so the cascade order is unchanged.
+ * Delete a block once the page that uses it is restyled.
+ */
+
+/* ---- from Pages/Socials/FindMate/Mate.css (page removed) ---- */
+
+.profile-pic {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  border: 3px solid rgba(59, 130, 246, 0.4);
+  transition: all 0.3s ease;
+}
+
+.ranking-item:hover .profile-pic {
+  border-color: #3b82f6;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .profile-pic {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-pic {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+}

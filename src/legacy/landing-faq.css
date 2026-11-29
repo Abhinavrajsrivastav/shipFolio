@@ -1,0 +1,10 @@
+/*
+ * Legacy shared styles (see src/legacy/books.css for why these exist).
+ * The old landing-page FAQ stylesheet set the size of EVERY <h2> on small screens.
+ * Older pages were designed with it, so it is kept exactly as it was, loaded where FAQ.css used to load.
+ */
+@media(max-width: 1005px) {
+  h2 {
+    font-size: 30px;
+  }
+}

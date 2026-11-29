@@ -1,0 +1,38 @@
+/*
+ * Legacy shared styles
+ * --------------------
+ * Create React App bundles every stylesheet globally, so some older pages (Community,
+ * GitHub Search, Testimonials, the server-error page…) were silently styled by rules that
+ * lived in other pages' CSS. Those pages were removed or rebuilt in Shipfolio 2.0; the rules
+ * the remaining pages still rely on are kept here, unchanged. Each file is imported in App.js
+ * exactly where its original stylesheet used to load, so the cascade order is unchanged.
+ * Delete a block once the page that uses it is restyled.
+ */
+
+/* ---- from Pages/Books/Books.css (old version) ---- */
+
+.highlight-text {
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-header {
+  margin-bottom: 15px;
+}
+
+.error-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.error-icon {
+  font-size: 1.2rem;
+}
+
+.error-content p {
+  margin: 0;
+  color: #fca5a5;
+}

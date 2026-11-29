@@ -41,7 +41,7 @@ const Queries = () => {
   return (
     <div className="app-container">
       <div className="brand-container">
-        <span className="brand-name">Educome</span>
+        <span className="brand-name">Shipfolio</span>
         <span className="search-suggestion">Have a question? Ask it!</span>
       </div>
       <div className="message-boxies">

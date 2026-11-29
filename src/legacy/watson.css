@@ -1,0 +1,26 @@
+/*
+ * Legacy shared styles
+ * --------------------
+ * Create React App bundles every stylesheet globally, so some older pages (Community,
+ * GitHub Search, Testimonials, the server-error page…) were silently styled by rules that
+ * lived in other pages' CSS. Those pages were removed or rebuilt in Shipfolio 2.0; the rules
+ * the remaining pages still rely on are kept here, unchanged. Each file is imported in App.js
+ * exactly where its original stylesheet used to load, so the cascade order is unchanged.
+ * Delete a block once the page that uses it is restyled.
+ */
+
+/* ---- from IBM_Service/Chatbot.css (Watson bot removed) ---- */
+
+.message {
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.message.user {
+  text-align: right;
+}
+
+.message.assistant {
+  text-align: left;
+}

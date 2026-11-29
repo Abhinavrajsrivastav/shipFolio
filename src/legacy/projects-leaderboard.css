@@ -1,0 +1,130 @@
+/*
+ * Legacy shared styles
+ * --------------------
+ * Create React App bundles every stylesheet globally, so some older pages (Community,
+ * GitHub Search, Testimonials, the server-error page…) were silently styled by rules that
+ * lived in other pages' CSS. Those pages were removed or rebuilt in Shipfolio 2.0; the rules
+ * the remaining pages still rely on are kept here, unchanged. Each file is imported in App.js
+ * exactly where its original stylesheet used to load, so the cascade order is unchanged.
+ * Delete a block once the page that uses it is restyled.
+ */
+
+/* ---- from Pages/Projects/Projects.css (page removed) ---- */
+
+.highlight-text {
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.search-sections {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  left: 100px;
+}
+
+.search-containerr {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+  padding: 6px;
+  transition: all 0.3s ease;
+}
+
+.search-containerr:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.error-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.error-icon {
+  font-size: 1.5rem;
+}
+
+.error-content p {
+  color: #fca5a5;
+  margin: 0;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+@media (max-width: 1005px) {
+  .search-sections {
+    display: flex;
+    justify-content: center;
+    width: auto;
+    padding: 0 16px;
+    left: 0px;
+  }
+  .search-containerr {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    max-width: 100%;
+    width: auto;
+  }
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* ---- from Working-Features/LearderBoard/LeaderBoard.css (page removed) ---- */
+
+/* Styled every <th> on the site; the Compare and Testimonials tables rely on it. */
+th{
+  padding: 6px;
+}
+
+.ranking-tables {
+  width: 90%;
+  border-collapse: collapse;
+  align-items: start;
+  text-align: start;
+}
+
+.ranking-tables th, .ranking-tables td {
+  border: 0px solid #ddd;
+  text-align: start;
+}
+
+.ranking-tables th {
+  background-color: 1355b2a5;
+  color: #fdfdfd;
+}
+
+.ranking-tables tr:hover {
+  background-color: 1355b2a5;
+}
+
+@media(max-width: 1005px) {
+  .user-ranking {
+    padding: 40px 10px;
+    margin-left: 0px;
+    width: 85%;
+  }
+}

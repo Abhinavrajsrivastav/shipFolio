@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Login / signup. Isolated from legacy global rules: `input`, `input[type=text|password]`, `span`, `form`, `p`.
+   Field rules use `.au .au-*` (two classes) so they out-rank `input[type="password"]`. */
+.au {
+  --au-line: rgba(255, 255, 255, 0.1);
+  --au-text: #f4f2ff;
+  --au-muted: #a19cbc;
+  --au-violet: #8b5cf6;
+  --au-pink: #f472b6;
+  --au-cyan: #22d3ee;
+  position: relative; overflow: hidden; min-height: 100vh;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding-top: 68px; /* fixed navbar */
+  background: #07060d; color: var(--au-text); font-family: 'Inter', system-ui, sans-serif;
+}
+.au *, .au *::before, .au *::after { box-sizing: border-box; }
+.au :where(span) { margin-left: 0; margin-right: 0; }
+.au :where(p) { font-size: inherit; color: inherit; margin: 0; }
+.au :where(h1, h2) { margin: 0; letter-spacing: -0.02em; }
+.au-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(600px 360px at 18% 20%, rgba(139, 92, 246, 0.28), transparent 70%),
+    radial-gradient(500px 320px at 30% 85%, rgba(34, 211, 238, 0.14), transparent 70%),
+    radial-gradient(500px 320px at 85% 30%, rgba(244, 114, 182, 0.1), transparent 70%);
+}
+.au > *:not(.au-glow) { position: relative; z-index: 1; }
+.au-grad { background: linear-gradient(90deg, var(--au-violet), var(--au-pink), var(--au-cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- story side ---------- */
+.au-side { display: flex; align-items: center; justify-content: center; padding: 48px; border-right: 1px solid var(--au-line); }
+.au-side-inner { max-width: 440px; }
+.au-side-brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
+.au-side-brand img { border-radius: 50%; }
+.au-side h2 { font-size: clamp(30px, 3.2vw, 42px); font-weight: 800; line-height: 1.1; margin: 26px 0 28px; }
+.au-benefits { list-style: none; margin: 0 0 30px; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.au-benefits li { display: flex; gap: 14px; align-items: flex-start; }
+.au-benefit-icon {
+  flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px;
+  background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.3);
+}
+.au-benefits b { display: block; font-size: 15px; }
+.au-benefits small { display: block; font-size: 13.5px; color: var(--au-muted); margin-top: 2px; line-height: 1.45; }
+.au-proof {
+  padding: 18px 20px; border-radius: 18px; max-width: 330px; transform: rotate(-2deg);
+  background: linear-gradient(135deg, #4c1d95, #7c3aed 45%, #0e7490); box-shadow: 0 30px 60px -25px rgba(124, 58, 237, 0.9);
+}
+.au-proof-top { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.14em; font-weight: 600; opacity: 0.85; }
+.au-proof-name { font-size: 24px; font-weight: 800; margin: 14px 0 12px; }
+.au-proof-nums { display: grid; grid-template-columns: repeat(3, 1fr); }
+.au-proof-nums b { display: block; font-size: 20px; }
+.au-proof-nums small { font-size: 11px; opacity: 0.8; }
+
+/* ---------- form side ---------- */
+.au-main { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+.au-card {
+  width: 100%; max-width: 420px; padding: 34px 32px; border-radius: 26px;
+  /* Solid on purpose: backdrop-filter here made the card's text render soft in Chrome. */
+  border: 1px solid var(--au-line); background: rgba(14, 12, 24, 0.94);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+.au-eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--au-cyan); font-weight: 600; margin-bottom: 10px; }
+.au-card h1 { font-size: 28px; font-weight: 800; line-height: 1.15; }
+.au-sub { color: var(--au-muted); font-size: 15px; line-height: 1.55; margin: 8px 0 24px; }
+.au-sub b { color: var(--au-text); }
+
+.au-notice {
+  display: flex; flex-direction: column; gap: 4px; margin-bottom: 22px; padding: 12px 14px; border-radius: 14px; font-size: 13.5px;
+  border: 1px solid rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.08); color: #d1fae5;
+}
+.au-notice a { color: #6ee7b7; font-weight: 600; text-decoration: none; }
+
+.au-google {
+  width: 100%; height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+  border-radius: 14px; border: 1px solid var(--au-line); background: #ffffff; color: #1f1f1f;
+  font: 600 15px 'Inter', sans-serif; transition: transform 0.15s, box-shadow 0.2s;
+}
+.au-google:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 24px -12px rgba(255, 255, 255, 0.4); }
+.au-google:disabled { opacity: 0.7; cursor: wait; }
+
+.au-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--au-muted); font-size: 12.5px; }
+.au-divider::before, .au-divider::after { content: ''; flex: 1; height: 1px; background: var(--au-line); }
+
+.au .au-form { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 16px; color: inherit; }
+.au-field { display: flex; flex-direction: column; gap: 8px; }
+.au-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.au-label-row label { font-size: 13.5px; font-weight: 600; color: #e3defa; }
+.au-link-btn { background: none; border: none; padding: 0; cursor: pointer; font: 500 13px 'Inter', sans-serif; color: #c4b5fd; }
+.au-link-btn:hover { color: white; text-decoration: underline; }
+
+.au .au-input {
+  display: block; width: 100%; height: 48px; margin: 0; padding: 0 14px; border-radius: 13px;
+  border: 1px solid var(--au-line); background: rgba(255, 255, 255, 0.05); color: var(--au-text);
+  font: 15px 'Inter', sans-serif; outline: none; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.au .au-input::placeholder { color: #6f6a8a; }
+.au .au-input:focus { border: 1px solid var(--au-violet); background: rgba(139, 92, 246, 0.07); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2); }
+.au .au-input.invalid { border-color: #fb7185; background: rgba(244, 63, 94, 0.06); }
+.au .au-input.invalid:focus { box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2); }
+
+.au-password { position: relative; }
+.au .au-password .au-input { padding-right: 70px; }
+.au-eye {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%); height: 32px; padding: 0 10px; border-radius: 9px; cursor: pointer;
+  border: none; background: rgba(255, 255, 255, 0.06); color: #d4cfee; font: 600 12px 'Inter', sans-serif;
+}
+.au-eye:hover { background: rgba(255, 255, 255, 0.12); color: white; }
+
+.au-strength { display: flex; flex-direction: column; gap: 6px; margin-top: -6px; }
+.au-strength-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.au-strength-bar span { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); transition: background 0.2s; }
+.au-strength-bar span.on.s1 { background: #fb7185; }
+.au-strength-bar span.on.s2 { background: #fbbf24; }
+.au-strength-bar span.on.s3 { background: #34d399; }
+.au-strength-bar span.on.s4 { background: var(--au-cyan); }
+.au-strength small { font-size: 12px; color: var(--au-muted); }
+
+.au .au-error {
+  padding: 10px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.45;
+  border: 1px solid rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.08); color: #fecdd3;
+}
+
+.au-submit {
+  width: 100%; height: 50px; margin-top: 4px; border: none; border-radius: 14px; cursor: pointer;
+  font: 700 15.5px 'Inter', sans-serif; color: white;
+  background: linear-gradient(90deg, var(--au-violet), var(--au-pink)); box-shadow: 0 16px 36px -16px rgba(139, 92, 246, 0.95);
+  transition: transform 0.15s, opacity 0.2s;
+}
+.au-submit:hover:not(:disabled) { transform: translateY(-1px); }
+.au-submit:disabled { opacity: 0.7; cursor: wait; }
+
+.au-fineprint { font-size: 12px; color: #7d7899; line-height: 1.5; margin-top: 14px !important; text-align: center; }
+.au-switch { margin-top: 22px !important; text-align: center; font-size: 14px; color: var(--au-muted); }
+.au-switch a { color: #c4b5fd; font-weight: 600; text-decoration: none; }
+.au-switch a:hover { color: white; text-decoration: underline; }
+
+.au-back { background: none; border: none; padding: 0; margin-bottom: 18px; cursor: pointer; font: 500 13.5px 'Inter', sans-serif; color: var(--au-muted); }
+.au-back:hover { color: white; }
+.au-sent { text-align: center; }
+.au-sent-icon { font-size: 44px; margin-bottom: 12px; }
+
+.au :focus-visible { outline: 2px solid var(--au-violet); outline-offset: 2px; }
+.au .au-input:focus-visible { outline: none; }
+
+@media (max-width: 900px) {
+  .au { grid-template-columns: 1fr; }
+  .au-side { display: none; }
+  .au-main { align-items: flex-start; padding-top: 32px; }
+}
+@media (max-width: 480px) {
+  .au-main { padding: 20px 14px 40px; }
+  .au-card { padding: 26px 20px; border-radius: 22px; }
+  .au-card h1 { font-size: 24px; }
+}

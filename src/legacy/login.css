@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+/*
+ * Legacy shared styles (see src/legacy/books.css for why these exist).
+ * Kept from the old Login.css: these rules are site-wide (bare element selectors like
+ * `input` and `span`) or style class names other pages still use. Older pages were designed with them,
+ * so they stay exactly as they were, loaded where the old stylesheet used to load.
+ */
+
+input {
+    margin: 0.8rem;
+}
+
+input[type="text"],
+input[type="password"] {
+    border: 1px gray solid;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border: 1px solid #1d9bf0;
+}
+
+span {
+    margin-left: 15px;
+    margin-right: 3px;
+}
+
+@media (max-width: 1005px) {
+  input {
+        width: 200px;
+    }
+}

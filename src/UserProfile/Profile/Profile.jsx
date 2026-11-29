@@ -120,11 +120,11 @@ function Profile() {
           <p className="Join">Leaderboard</p>
         </div>
         <div className="ressumeClassRoom">
-          <Link to="/projects"><FaCode size={30} color="white"/></Link>
+          <Link to="/launchpad"><FaCode size={30} color="white"/></Link>
           <p className="Join">Projects</p>
         </div>
         <div className="ressumeClassRoom">
-          <Link to="/git-mate"><FaUserFriends size={30} color='white' /></Link>
+          <Link to="/squads"><FaUserFriends size={30} color='white' /></Link>
           <p className="Join">Find Mate</p>
         </div>
         <div className="ressumeClassRoom">
