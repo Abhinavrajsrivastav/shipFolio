@@ -1,14 +1,17 @@
 {
   "files": {
-    "main.css": "/pacifics-path/static/css/main.78f9fc9a.css",
-    "main.js": "/pacifics-path/static/js/main.b2464740.js",
-    "static/media/sam-balye-M4JlGCKQAu4-unsplash.jpg": "/pacifics-path/static/media/sam-balye-M4JlGCKQAu4-unsplash.09799e6f1e1d73500e62.jpg",
-    "index.html": "/pacifics-path/index.html",
-    "main.78f9fc9a.css.map": "/pacifics-path/static/css/main.78f9fc9a.css.map",
-    "main.b2464740.js.map": "/pacifics-path/static/js/main.b2464740.js.map"
+    "main.css": "/campusShip/static/css/main.d4462dbc.css",
+    "main.js": "/campusShip/static/js/main.714f72eb.js",
+    "static/js/787.e5013413.chunk.js": "/campusShip/static/js/787.e5013413.chunk.js",
+    "static/js/117.5fd93826.chunk.js": "/campusShip/static/js/117.5fd93826.chunk.js",
+    "static/js/159.85461e17.chunk.js": "/campusShip/static/js/159.85461e17.chunk.js",
+    "static/js/467.a12e5f48.chunk.js": "/campusShip/static/js/467.a12e5f48.chunk.js",
+    "index.html": "/campusShip/index.html",
+    "main.d4462dbc.css.map": "/campusShip/static/css/main.d4462dbc.css.map",
+    "main.714f72eb.js.map": "/campusShip/static/js/main.714f72eb.js.map"
   },
   "entrypoints": [
-    "static/css/main.78f9fc9a.css",
-    "static/js/main.b2464740.js"
+    "static/css/main.d4462dbc.css",
+    "static/js/main.714f72eb.js"
   ]
 }
