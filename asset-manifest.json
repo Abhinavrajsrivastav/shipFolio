@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/campusShip/static/css/main.d4462dbc.css",
-    "main.js": "/campusShip/static/js/main.714f72eb.js",
-    "static/js/787.e5013413.chunk.js": "/campusShip/static/js/787.e5013413.chunk.js",
-    "static/js/117.5fd93826.chunk.js": "/campusShip/static/js/117.5fd93826.chunk.js",
-    "static/js/159.85461e17.chunk.js": "/campusShip/static/js/159.85461e17.chunk.js",
-    "static/js/467.a12e5f48.chunk.js": "/campusShip/static/js/467.a12e5f48.chunk.js",
-    "index.html": "/campusShip/index.html",
-    "main.d4462dbc.css.map": "/campusShip/static/css/main.d4462dbc.css.map",
-    "main.714f72eb.js.map": "/campusShip/static/js/main.714f72eb.js.map"
+    "main.css": "/shipFolio/static/css/main.d4462dbc.css",
+    "main.js": "/shipFolio/static/js/main.872bd44e.js",
+    "static/js/787.e5013413.chunk.js": "/shipFolio/static/js/787.e5013413.chunk.js",
+    "static/js/117.5fd93826.chunk.js": "/shipFolio/static/js/117.5fd93826.chunk.js",
+    "static/js/159.85461e17.chunk.js": "/shipFolio/static/js/159.85461e17.chunk.js",
+    "static/js/467.a12e5f48.chunk.js": "/shipFolio/static/js/467.a12e5f48.chunk.js",
+    "index.html": "/shipFolio/index.html",
+    "main.d4462dbc.css.map": "/shipFolio/static/css/main.d4462dbc.css.map",
+    "main.872bd44e.js.map": "/shipFolio/static/js/main.872bd44e.js.map"
   },
   "entrypoints": [
     "static/css/main.d4462dbc.css",
-    "static/js/main.714f72eb.js"
+    "static/js/main.872bd44e.js"
   ]
 }
